@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин техники - Mini App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛍️ Tech Shop</h1>
+                <div class="header-right">
+                    <button id="cart-btn" class="cart-button">
+                        <span class="cart-icon">🛒</span>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Categories -->
+            <section id="categories-section" class="section">
+                <h2>Категории</h2>
+                <div id="categories-list" class="categories-grid"></div>
+            </section>
+
+            <!-- Products -->
+            <section id="products-section" class="section">
+                <div class="section-header">
+                    <h2 id="section-title">Каталог товаров</h2>
+                    <button id="back-btn" class="back-button" style="display: none;">← Назад</button>
+                </div>
+                <div id="products-list" class="products-grid"></div>
+            </section>
+        </main>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🛒 Корзина</h2>
+                    <button class="close-btn" id="close-cart">&times;</button>
+                </div>
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-total">
+                    <strong>Итого:</strong>
+                    <strong id="total-price">0 ₽</strong>
+                </div>
+                <div class="cart-actions">
+                    <button id="clear-cart-btn" class="secondary-button">Очистить</button>
+                    <button id="checkout-btn" class="primary-button">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Detail Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="product-title"></h2>
+                    <button class="close-btn" id="close-product">&times;</button>
+                </div>
+                <div id="product-detail" class="product-detail"></div>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div id="checkout-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📋 Оформление заказа</h2>
+                    <button class="close-btn" id="close-checkout">&times;</button>
+                </div>
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" id="name" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Адрес доставки</label>
+                        <textarea id="address" placeholder="Город, улица, дом, квартира" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Способ доставки</label>
+                        <select id="delivery" required>
+                            <option value="courier">📦 Курьерская доставка</option>
+                            <option value="pickup">🏪 Самовывоз</option>
+                        </select>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Сумма заказа</h3>
+                        <div class="summary-line">
+                            <span>Товары:</span>
+                            <span id="summary-items">0 ₽</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Доставка:</span>
+                            <span id="summary-delivery">0 ₽</span>
+                        </div>
+                        <div class="summary-total">
+                            <strong>Итого:</strong>
+                            <strong id="summary-total">0 ₽</strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button" style="width: 100%;">Подтвердить заказ</button>
+                    <button type="button" class="secondary-button" style="width: 100%; margin-top: 10px;" id="checkout-cancel-btn">Отмена</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>✅ Заказ создан!</h2>
+                </div>
+                <div class="success-content">
+                    <p>🎉 Ваш заказ успешно оформлен!</p>
+                    <p id="order-number"></p>
+                    <p id="total-amount"></p>
+                    <p style="color: #666; font-size: 14px;">Нажмите кнопку ниже, чтобы вернуться в Telegram и отследить заказ.</p>
+                </div>
+                <button id="close-success-btn" class="primary-button" style="width: 100%;">Вернуться в Telegram</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/telegram-app.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

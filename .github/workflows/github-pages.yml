@@ -1,0 +1,55 @@
+# Публикация Mini App (папка frontend/) на GitHub Pages
+# Settings → Pages → Source: GitHub Actions
+#
+# Секреты репозитория (Settings → Secrets):
+#   API_URL — HTTPS-адрес API:
+#     • локальный API + GitHub Pages: URL из ngrok (ngrok http 8000)
+#     • облако: https://ваш-сервис.onrender.com
+
+name: Deploy Mini App to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Подставить API_URL в config.js
+        env:
+          API_URL: ${{ secrets.API_URL }}
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "::warning::Секрет API_URL не задан — в config.js останется localhost"
+            exit 0
+          fi
+          cat > frontend/js/config.js <<EOF
+          window.APP_CONFIG = {
+              API_URL: "${API_URL}",
+          };
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
